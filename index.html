@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Findit Rwa - Prince Inshuti</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #eab308;
+            --accent-hover: #ca8a04;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Navigation Bar & Tabs */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+        .logo span { color: var(--accent); }
+        .nav-tabs { display: flex; gap: 0.5rem; }
+        .tab-btn {
+            background: transparent;
+            color: #cbd5e1;
+            border: none;
+            padding: 0.6rem 1.1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: auto;
+        }
+        .tab-btn:hover { background: var(--primary-light); color: white; }
+        .tab-btn.active { background: var(--accent); color: var(--primary); font-weight: 700; }
+
+        /* Tab Sections */
+        .tab-content { display: none; flex: 1; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Section (Home Tab) */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 5% 6rem;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(234, 179, 8, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.3rem 1rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; line-height: 1.2; }
+        .hero p { color: #cbd5e1; max-width: 650px; margin: 0 auto 2rem; font-size: 1.1rem; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent); color: var(--primary); border: none; padding: 0.9rem 2rem;
+            font-size: 1rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.2s; width: auto;
+        }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.9rem 2rem; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.2s; width: auto;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+        /* Features Grid on Home */
+        .features { max-width: 1100px; margin: -3rem auto 3rem; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .feature-card {
+            background: var(--card); padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center;
+        }
+        .feature-icon {
+            width: 50px; height: 50px; background: #eff6ff; color: var(--blue); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; font-weight: bold;
+        }
+        .feature-card h3 { margin-bottom: 0.5rem; color: var(--primary); }
+        .feature-card p { font-size: 0.95rem; color: var(--muted); }
+
+        /* Main Container for other tabs */
+        .page-container { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+        .form-wrapper { max-width: 650px; margin: 0 auto; }
+        .card { background: var(--card); padding: 2.2rem; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        h2 { font-size: 1.5rem; margin-bottom: 1.2rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.6rem; }
+        
+        /* Form Styles */
+        .form-group { margin-bottom: 1.1rem; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+        input, textarea {
+            width: 100%; padding: 0.8rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; transition: 0.2s;
+        }
+        input[type="file"] { padding: 0.5rem; background: #f8fafc; }
+        input:focus, textarea:focus { outline: none; border-color: var(--blue); }
+        .preview-img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 0.6rem; display: none; border: 1px solid #cbd5e1; }
+        
+        /* MoMo Box */
+        .momo-box { background: #fefce8; border: 1.5px solid var(--accent); padding: 1.2rem; border-radius: 10px; margin: 1.4rem 0; }
+        .momo-box h3 { font-size: 1.05rem; color: #854d0e; margin-bottom: 0.3rem; }
+        .momo-code {
+            font-size: 1.25rem; font-weight: 800; color: #0f172a; background: var(--accent);
+            display: inline-block; padding: 0.25rem 0.75rem; border-radius: 6px; margin: 0.4rem 0;
+        }
+        .submit-btn {
+            width: 100%; background: var(--blue); color: white; border: none; padding: 1rem;
+            font-size: 1.05rem; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .submit-btn:hover { background: var(--blue-hover); }
+
+        /* Items Grid (Ibyabuze Byose Tab) */
+        .search-bar { margin-bottom: 1.5rem; }
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .report-card {
+            background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--blue); display: flex; flex-direction: column;
+        }
+        .report-card img { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; }
+        .report-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .report-body h4 { font-size: 1.15rem; color: var(--primary); margin-bottom: 0.4rem; }
+        .report-desc { font-size: 0.92rem; color: #334155; margin-bottom: 1rem; }
+        .report-meta { font-size: 0.85rem; color: var(--muted); border-top: 1px solid #f1f5f9; padding-top: 0.7rem; }
+        .badge {
+            display: inline-block; background: #dcfce7; color: #166534; font-size: 0.75rem;
+            font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 99px; margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 2rem 5%; margin-top: auto; font-size: 0.9rem; }
+        footer strong { color: white; }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; height: auto; padding: 1rem 0; gap: 0.8rem; }
+            .nav-tabs { flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo" onclick="switchTab('home')">Findit <span>Rwa</span></div>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" id="btn-home" onclick="switchTab('home')">Home</button>
+            <button class="tab-btn" id="btn-report" onclick="switchTab('report')">Rangisha Icyabuze</button>
+            <button class="tab-btn" id="btn-items" onclick="switchTab('items')">Ibyabuze Byose (<span id="itemCount">0</span>)</button>
+            <button class="tab-btn" id="btn-about" onclick="switchTab('about')">Twandikire</button>
+        </nav>
+    </div>
+</header>
+
+<!-- 1. HOME TAB -->
+<section id="tab-home" class="tab-content active">
+    <div class="hero">
+        <div class="hero-badge">Urubuga rwa Prince Inshuti</div>
+        <h1>Wataye ikintu? Kirangishe hano mu mutekano!</h1>
+        <p>Findit Rwa ni urubuga rwizewe rufasha abanyarwanda kubona ibyangombwa, telefone, n'ibindi bintu byabo byabuze mu buryo bwihuse.</p>
+        <div class="hero-btns">
+            <button class="btn-primary" onclick="switchTab('report')">+ Rangisha Icyabuze Ubu</button>
+            <button class="btn-secondary" onclick="switchTab('items')">Reba Ibyarangishijwe</button>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">1</div>
+            <h3>Uzuza Amakuru n'Ifoto</h3>
+            <p>Shyiramo amazina y'ikintu wabuze, aho wagitaye, n'ifoto yacyo kugira ngo uwakibonye akimenye vuba.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">2</div>
+            <h3>Ishyura 2,000 RWF</h3>
